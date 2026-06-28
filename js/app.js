@@ -49,6 +49,9 @@ let gameOver
 
 function init(){
     console.log("game intialized")
+    resetBtnEl.classList.add('hidden') // hide the lose message and reset button
+    gameMessageEl.classList.add('hidden')
+    state.boredom ,state.hunger,state.sleepiness=0
     gameOver=false
     timer= setInterval(runGame,2000)
     render()
@@ -84,9 +87,29 @@ function checkGameOver(){
     }
 }
 
+function playBtnClick(){
+    state.boredom=0
+    render()
+}
+function feedBtnClick(){
+    state.hunger=0
+    render()
+}
+function sleepinessBtnClick(){
+    state.sleepiness=0
+    render()
+}
+
+
 
 
 
 /*----------------------------- Event Listeners -----------------------------*/
 
 init()
+
+playBtnE1.addEventListener('click',playBtnClick)
+feedBtnE2.addEventListener('click',feedBtnClick)
+sleepBtnE3.addEventListener('click',sleepinessBtnClick)
+resetBtnEl.addEventListener('click',init)
+
