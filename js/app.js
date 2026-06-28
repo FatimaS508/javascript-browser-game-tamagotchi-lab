@@ -8,8 +8,8 @@ console.log(sleepElement)*/
 
 //stat display
 const boredomStatEl=document.querySelector('#boredom-stat')
-const hungerStateE2=document.querySelector('#hunger-stat')
-const sleepnessStateE3=document.querySelector('#sleepiness-stat')
+const hungerStatE2=document.querySelector('#hunger-stat')
+const sleepinessStatE3=document.querySelector('#sleepiness-stat')
 
 //controller section for buttons
 const playBtnE1= document.querySelector('#play')
@@ -46,13 +46,47 @@ let gameOver
 
 
 /*-------------------------------- Functions --------------------------------*/
-function render(){
-    console.log('page is updating')
+
+function init(){
+    console.log("game intialized")
+    gameOver=false
+    timer= setInterval(runGame,2000)
+    render()
 }
-function handleClick(){
+function runGame() {
+    updateStates()
+    checkGameOver()
+    render()
+    
+}
+function render(){
+    boredomStatEl.textContent=state.boredom
+    hungerStatE2.textContent=state.hunger
+    sleepinessStatE3.textContent=state.sleepiness
+
+    if(gameOver){
+        clearInterval(timer)
+        gameMessageEl.classList.remove('hidden')
+        resetBtnEl.classList.remove('hidden') // this will remove the hidden were givin in css and make it visible when condition come true
+
+    }
+}
+function updateStates(){
+    state.boredom +=Math.floor(Math.random()*4)
+    state.hunger+= Math.floor(Math.random()*4)
+    state.sleepiness+= Math.floor(Math.random()*4)
 
 }
+function checkGameOver(){
+    if(state.boredom>=10 || state.hunger>=10 || state.sleepiness>=10){
+        gameOver=true
+
+    }
+}
+
+
 
 
 /*----------------------------- Event Listeners -----------------------------*/
 
+init()
